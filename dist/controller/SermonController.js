@@ -88,24 +88,53 @@ exports.getAllAudios = getAllAudios;
 //         res.status(500).json({ message: 'Internal Server Error' });
 //     }
 // };
+// export const getAudioById = async (req: Request, res: Response) => {
+//     try {
+//         const audio = await audioModel.findById(req.params.id);
+//         if (!audio) {
+//             return res.status(404).json({ message: "Audio not found" });
+//         }
+//         // Set the correct content type header
+//         res.setHeader('Content-Type', 'audio/mpeg');
+//         // Construct the path to the audio file
+//         const audioPath = path.join(__dirname, '../../Uploads/audio', audio.audio); // Adjust the path as needed
+//         // Check if the file exists
+//         if (!fs.existsSync(audioPath)) {
+//             console.error(`Audio file not found: ${audioPath}`);
+//             return res.status(404).json({ message: "Audio file not found" });
+//         }
+//         // Create a read stream for the audio file
+//         const audioStream = fs.createReadStream(audioPath);
+//         // Pipe the audio stream to the response
+//         audioStream.pipe(res);
+//     } catch (error) {
+//         console.error('Error fetching audio:', error);
+//         res.status(500).json({ message: 'Internal Server Error' });
+//     }
+// };
 const getAudioById = async (req, res) => {
     try {
+        console.log("🔍 Requested audio id:", req.params.id);
         const audio = await SermonModel_1.default.findById(req.params.id);
+        console.log("📦 DB record:", audio);
         if (!audio) {
+            console.log("❌ Not found in DB");
             return res.status(404).json({ message: "Audio not found" });
         }
-        // Set the correct content type header
         res.setHeader('Content-Type', 'audio/mpeg');
-        // Construct the path to the audio file
-        const audioPath = path_1.default.join(__dirname, '../../Uploads/audio', audio.audio); // Adjust the path as needed
-        // Check if the file exists
+        const audioPath = path_1.default.join(__dirname, '../../Uploads/audio', audio.audio);
+        console.log("📁 __dirname:", __dirname);
+        console.log("📁 Resolved audioPath:", audioPath);
+        console.log("📁 Exists?", fs_1.default.existsSync(audioPath));
         if (!fs_1.default.existsSync(audioPath)) {
-            console.error(`Audio file not found: ${audioPath}`);
+            console.error(`❌ Audio file not found: ${audioPath}`);
             return res.status(404).json({ message: "Audio file not found" });
         }
-        // Create a read stream for the audio file
         const audioStream = fs_1.default.createReadStream(audioPath);
-        // Pipe the audio stream to the response
+        audioStream.on('error', (err) => {
+            console.error("Stream error:", err);
+            res.status(500).end();
+        });
         audioStream.pipe(res);
     }
     catch (error) {
