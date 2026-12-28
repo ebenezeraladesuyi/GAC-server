@@ -24,23 +24,12 @@ var __importStar = (this && this.__importStar) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 const mongoose_1 = __importStar(require("mongoose"));
-const AudioSchema = new mongoose_1.Schema({
-    title: {
-        type: String,
-        required: true,
-    },
-    // image:{
-    //     type: String,
-    //     required: true,
-    // },
-    audio: {
-        type: String,
-        required: true,
-    },
-    author: {
-        type: String,
-        required: true,
-    },
+const audioSchema = new mongoose_1.Schema({
+    title: { type: String, required: true },
+    audio: { type: String, required: true },
+    audioUrl: { type: String },
+    publicId: { type: String },
+    author: { type: String, required: true },
 }, { timestamps: true });
-const audioModel = mongoose_1.default.model('Audio', AudioSchema);
+const audioModel = mongoose_1.default.model("Audio", audioSchema);
 exports.default = audioModel;
