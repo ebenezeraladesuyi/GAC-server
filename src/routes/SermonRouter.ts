@@ -14,7 +14,7 @@ const upload = multer({
   limits: { fileSize: 50 * 1024 * 1024 }, // 50 MB max; adjust as needed
 });
 
-audioRouter.post("/createaudio", upload.single("audio"), createAudio);
+audioRouter.post("/uploadaudio", upload.single("audio"), createAudio);
 audioRouter.get("/allaudios", getAllAudios);
 audioRouter.get("/getoneaudio/:id", getAudioById);
 
